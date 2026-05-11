@@ -59,8 +59,12 @@ export function TimeSlotGrid({
             />
           </svg>
         </div>
-        <p className="text-muted-foreground font-medium">No availability on this day.</p>
-        <p className="text-muted-foreground/60 text-sm mt-1">Try selecting a different date.</p>
+        <p className="text-muted-foreground font-medium">
+          No availability on this day.
+        </p>
+        <p className="text-muted-foreground/60 text-sm mt-1">
+          Try selecting a different date.
+        </p>
       </div>
     );
   }

@@ -94,7 +94,11 @@ export default async function SchedulePage() {
                       : Math.floor(link.duration / 60)}
                   </span>
                   <span className="text-[10px] font-semibold text-primary/70 uppercase tracking-wider leading-none">
-                    {link.duration < 60 ? "min" : link.duration % 60 === 0 ? "hr" : "hr+"}
+                    {link.duration < 60
+                      ? "min"
+                      : link.duration % 60 === 0
+                      ? "hr"
+                      : "hr+"}
                   </span>
                 </div>
 

@@ -56,6 +56,7 @@ export function DatePicker({
           const hasSlots = availableSet.has(iso);
           const isSelected = selectedDate === iso;
 
+          // Disable if: past, beyond max, or weekend with no known slots
           const disabled = isPast || isBeyondMax || (!hasSlots && isWeekend);
 
           return (
@@ -80,7 +81,12 @@ export function DatePicker({
               <span className="text-[10px] font-semibold uppercase tracking-wider opacity-70">
                 {DAY_NAMES[date.getDay()]}
               </span>
-              <span className={cn("text-lg font-bold leading-none", isToday && !isSelected && "text-primary")}>
+              <span
+                className={cn(
+                  "text-lg font-bold leading-none",
+                  isToday && !isSelected && "text-primary"
+                )}
+              >
                 {date.getDate()}
               </span>
               <span className="text-[10px] opacity-60 leading-none">

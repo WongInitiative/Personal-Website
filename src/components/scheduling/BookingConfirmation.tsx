@@ -55,9 +55,7 @@ export function BookingConfirmation({ booking }: BookingConfirmationProps) {
   const startTime = new Date(booking.startTime);
   const endTime = new Date(booking.endTime);
 
-  const googleCalUrl = new URL(
-    "https://calendar.google.com/calendar/render"
-  );
+  const googleCalUrl = new URL("https://calendar.google.com/calendar/render");
   googleCalUrl.searchParams.set("action", "TEMPLATE");
   googleCalUrl.searchParams.set("text", booking.link.name);
   googleCalUrl.searchParams.set(
@@ -65,7 +63,7 @@ export function BookingConfirmation({ booking }: BookingConfirmationProps) {
     `${formatGoogleCalDate(startTime)}/${formatGoogleCalDate(endTime)}`
   );
   const details = [
-    `Meeting with Kelton Wong`,
+    "Meeting with Kelton Wong",
     booking.link.description ?? "",
   ]
     .filter(Boolean)
@@ -113,7 +111,9 @@ export function BookingConfirmation({ booking }: BookingConfirmationProps) {
           <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-1">
             Meeting confirmed
           </p>
-          <h3 className="text-lg font-bold text-foreground">{booking.link.name}</h3>
+          <h3 className="text-lg font-bold text-foreground">
+            {booking.link.name}
+          </h3>
         </div>
 
         {/* Card body */}
@@ -156,7 +156,9 @@ export function BookingConfirmation({ booking }: BookingConfirmationProps) {
             <div className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <p className="text-xs text-muted-foreground font-medium">Location</p>
+                <p className="text-xs text-muted-foreground font-medium">
+                  Location
+                </p>
                 <p className="text-sm font-semibold text-foreground">
                   {booking.link.location}
                 </p>
