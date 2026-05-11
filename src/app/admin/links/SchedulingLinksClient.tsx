@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Link2,
   Plus,
@@ -112,7 +112,7 @@ function Field({
 }: {
   label: string;
   children: React.ReactNode;
-  hint?: string;
+  hint?: string | undefined;
 }) {
   return (
     <div className="space-y-1.5">
@@ -149,9 +149,10 @@ function LinkFormDialog({
   const [form, setForm] = useState<LinkFormData>(initial);
 
   // reset when dialog opens with new data
-  useState(() => {
-    setForm(initial);
-  });
+  useEffect(() => {
+    if (open) setForm(initial);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   if (!open) return null;
 
